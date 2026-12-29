@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="title">
+  <title id="title">Salade méchouia de légumes grillés</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf4e6"/>
+      <stop offset="100%" stop-color="#f2e6cd"/>
+    </linearGradient>
+    <radialGradient id="dip" cx="0.45" cy="0.4" r="0.7">
+      <stop offset="0%" stop-color="#d9603c"/>
+      <stop offset="100%" stop-color="#b8442a"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="336" cy="58" r="46" fill="#ead9b8" opacity="0.75"/>
+
+  <!-- Plateau ovale -->
+  <ellipse cx="200" cy="190" rx="164" ry="84" fill="#ffffff"/>
+  <ellipse cx="200" cy="190" rx="164" ry="84" fill="none" stroke="#e2d3b4" stroke-width="5"/>
+  <ellipse cx="200" cy="190" rx="138" ry="66" fill="#fdfaf3"/>
+
+  <!-- Purée de légumes grillés -->
+  <ellipse cx="196" cy="184" rx="118" ry="54" fill="url(#dip)"/>
+  <path d="M92 184 q104 -40 208 0" fill="none" stroke="#8f3220" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Légumes entiers grillés -->
+  <path d="M112 150 q34 -30 72 -12 q-30 30 -72 12z" fill="#c2452f"/>
+  <path d="M236 140 q38 -20 62 6 q-34 26 -62 -6z" fill="#4f6b3f"/>
+  <ellipse cx="150" cy="214" rx="34" ry="17" fill="#e07a33"/>
+  <ellipse cx="248" cy="216" rx="32" ry="16" fill="#f0a83c"/>
+
+  <!-- Traces de grillage -->
+  <g stroke="#7a3b1c" stroke-width="4" stroke-linecap="round" opacity="0.7">
+    <path d="M126 146 l34 -12"/>
+    <path d="M136 158 l34 -12"/>
+    <path d="M254 146 l30 8"/>
+    <path d="M252 158 l30 8"/>
+  </g>
+
+  <!-- Olives -->
+  <ellipse cx="180" cy="160" rx="13" ry="10" fill="#3f4a2a"/>
+  <ellipse cx="212" cy="204" rx="13" ry="10" fill="#3f4a2a"/>
+  <ellipse cx="272" cy="184" rx="12" ry="9" fill="#3f4a2a"/>
+
+  <!-- Thon et herbes -->
+  <g fill="#e8d3a4">
+    <rect x="146" y="182" width="30" height="14" rx="6"/>
+    <rect x="204" y="176" width="30" height="14" rx="6"/>
+  </g>
+  <g fill="#4f6b3f">
+    <path d="M168 206 q12 -14 24 -5 q-12 14 -24 5z"/>
+    <path d="M232 164 q12 -14 24 -5 q-12 14 -24 5z"/>
+  </g>
+
+  <!-- Filet d'huile d'olive -->
+  <path d="M120 196 q80 34 168 6" fill="none" stroke="#e8c14e" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+</svg>

@@ -1,0 +1,381 @@
+/* =========================================================
+   Projet 4 — Convertisseur 4-en-1
+   CSS3 pur · mobile-first · onglets accessibles (rôle tab)
+   ========================================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-text: #101828;
+  --color-text-muted: #5a6480;
+  --color-primary: #5b4bd6;
+  --color-primary-strong: #4436b8;
+  --color-accent: #0ea5a5;
+  --color-border: #d9deec;
+  --color-error: #b42318;
+  --color-error-bg: #fdecec;
+  --color-focus: #f79009;
+
+  --radius: 1.1rem;
+  --radius-small: 0.65rem;
+  --max-width: 44rem;
+}
+
+/* ---------- 2. Réinitialisation ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(160deg, rgba(91, 75, 214, 0.1), transparent 55%),
+    linear-gradient(340deg, rgba(14, 165, 165, 0.1), transparent 55%);
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: "Consolas", "Courier New", monospace;
+  background-color: #e8ebf7;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.9em;
+}
+
+/* ---------- 3. Conteneur principal ---------- */
+.converter {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.converter__header {
+  text-align: center;
+  padding-bottom: 1.75rem;
+}
+
+.converter__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: 0 auto 1rem;
+  border-radius: var(--radius);
+  font-size: 1.9rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  box-shadow: 0 12px 28px rgba(91, 75, 214, 0.35);
+}
+
+.converter__title {
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+}
+
+.converter__subtitle {
+  max-width: 36rem;
+  margin: 0.65rem auto 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- 4. Onglets (role="tablist") ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.tab {
+  flex: 1 1 auto;
+  padding: 0.7rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--color-primary);
+  background-color: #f0eefb;
+}
+
+/* Onglet actif (classe posée en JS) */
+.tab.is-active {
+  color: #ffffff;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ---------- 5. Panneau de conversion ---------- */
+.panel {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.09);
+}
+
+.panel__form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.panel__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+}
+
+.panel__input,
+.panel__select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  transition: border-color 0.2s ease;
+}
+
+.panel__input:hover,
+.panel__select:hover {
+  border-color: var(--color-primary);
+}
+
+.panel__input.is-invalid {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.panel__select {
+  cursor: pointer;
+}
+
+/* Zone du bouton d'inversion */
+.panel__swap-zone {
+  display: flex;
+  justify-content: center;
+}
+
+.panel__swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  background-color: #f0eefb;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.panel__swap:hover {
+  color: #ffffff;
+  background-color: var(--color-primary);
+  transform: rotate(180deg);
+}
+
+.panel__error {
+  min-height: 1.3rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+.panel__error:empty {
+  display: none;
+}
+
+/* ---------- 6. Résultat ---------- */
+.result {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  background: linear-gradient(135deg, #171a2e, #242a4d);
+  color: #ffffff;
+  border-radius: var(--radius);
+}
+
+.result__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #98a2c4;
+}
+
+.result__value {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: clamp(1.9rem, 7vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #7ef0e6;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.result__formula {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  color: #c4cbe6;
+}
+
+/* ---------- 7. Table de référence ---------- */
+.reference {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.reference__title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.reference__list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.reference__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.92rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+/* Empêche « 1 lb » ou « = 0,4536 kg » de couper au milieu d'un mot */
+.reference__item span,
+.reference__item strong {
+  white-space: nowrap;
+}
+
+.reference__item strong {
+  color: var(--color-primary);
+}
+
+/* ---------- 8. Pied de page ---------- */
+.converter__footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.converter__note {
+  margin-top: 0.4rem;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   9. Media queries
+   ========================================================= */
+
+/* Tablette : ligne de champs « valeur » pleine largeur,
+   puis une ligne unique « de | inverser | vers » */
+@media (min-width: 34rem) {
+  .panel__form {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+  }
+
+  .panel__field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .reference__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop : ligne unique de champs + onglets compacts */
+@media (min-width: 48rem) {
+  body {
+    padding-top: 3rem;
+  }
+
+  .panel {
+    padding: 2rem;
+  }
+
+  .panel__form {
+    grid-template-columns: 1.3fr 1fr auto 1fr;
+  }
+
+  .panel__field:first-child {
+    grid-column: auto;
+  }
+
+  .tab {
+    flex: 0 1 auto;
+  }
+}
+
+/* ---------- 10. Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

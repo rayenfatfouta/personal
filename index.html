@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rayen Fatfouta - Game &amp; Frontend Developer. Portail du projet TP de développement web : CV, restaurant, to-do list, convertisseur et pierre-feuille-ciseaux.">
+  <title>Rayen Fatfouta — Game &amp; Frontend Developer</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- ==================== EN-TÊTE ==================== -->
+  <header class="hero">
+    <p class="hero__badge">Projet TP — Développement Web</p>
+    <p class="hero__avatar" aria-hidden="true">RF</p>
+    <h1 class="hero__name">Rayen Fatfouta</h1>
+    <p class="hero__role">Game &amp; Frontend Developer</p>
+    <p class="hero__school">Business Information Systems — ESEN La Manouba</p>
+
+    <nav class="hero__nav" aria-label="Navigation du portail">
+      <ul class="hero__links">
+        <li><a href="#projets">Découvrir les projets</a></li>
+        <li><a href="./cv-portfolio/">Mon CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="portal" id="projets">
+    <section class="portal__section" aria-labelledby="titre-projets">
+      <h2 id="titre-projets" class="portal__title">Mes 5 projets</h2>
+      <p class="portal__intro">
+        Chaque projet est réalisé en HTML5, CSS3 et JavaScript ES6+ pur,
+        sans aucun framework ni bibliothèque externe.
+      </p>
+
+      <ul class="cards">
+
+        <!-- Projet 1 : CV / Portfolio -->
+        <li class="cards__item">
+          <article class="card">
+            <p class="card__icon" aria-hidden="true">🧑‍💻</p>
+            <p class="card__number">Projet 1</p>
+            <h3 class="card__title">CV / Portfolio</h3>
+            <p class="card__description">
+              Portfolio single-page : formation à l'ESEN, expériences,
+              compétences animées, formulaire de contact validé,
+              mode sombre et bouton « retour en haut ».
+            </p>
+            <a class="card__link" href="./cv-portfolio/">Ouvrir le projet</a>
+          </article>
+        </li>
+
+        <!-- Projet 2 : Restaurant -->
+        <li class="cards__item">
+          <article class="card">
+            <p class="card__icon" aria-hidden="true">🍽️</p>
+            <p class="card__number">Projet 2</p>
+            <h3 class="card__title">Le Jasmin Numérique</h3>
+            <p class="card__description">
+              Vitrine d'un restaurant fusion tunisien-méditerranéen :
+              carte en CSS Grid, menu hamburger mobile et formulaire
+              de réservation validé.
+            </p>
+            <a class="card__link" href="./restaurant/">Ouvrir le projet</a>
+          </article>
+        </li>
+
+        <!-- Projet 3 : To-Do List -->
+        <li class="cards__item">
+          <article class="card">
+            <p class="card__icon" aria-hidden="true">✅</p>
+            <p class="card__number">Projet 3</p>
+            <h3 class="card__title">To-Do List</h3>
+            <p class="card__description">
+              Gestionnaire de tâches : ajout, édition en ligne,
+              filtres, compteur d'actives et persistance des données
+              dans <code>localStorage</code>.
+            </p>
+            <a class="card__link" href="./todo-list/">Ouvrir le projet</a>
+          </article>
+        </li>
+
+        <!-- Projet 4 : Convertisseur -->
+        <li class="cards__item">
+          <article class="card">
+            <p class="card__icon" aria-hidden="true">🔁</p>
+            <p class="card__number">Projet 4</p>
+            <h3 class="card__title">Convertisseur</h3>
+            <p class="card__description">
+              Convertisseur 4-en-1 : devises, longueur, masse et
+              température, avec onglets, bouton d'inversion et
+              résultat en temps réel.
+            </p>
+            <a class="card__link" href="./convertisseur/">Ouvrir le projet</a>
+          </article>
+        </li>
+
+        <!-- Projet 5 : Pierre - Feuille - Ciseaux -->
+        <li class="cards__item">
+          <article class="card">
+            <p class="card__icon" aria-hidden="true">✊</p>
+            <p class="card__number">Projet 5</p>
+            <h3 class="card__title">Pierre · Feuille · Ciseaux</h3>
+            <p class="card__description">
+              Duel joueur contre l'ordinateur : score en direct,
+              historique des manches, animations CSS et victoire
+              au premier à 5 points.
+            </p>
+            <a class="card__link" href="./pierre-feuille-ciseaux/">Ouvrir le projet</a>
+          </article>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- Rappel des règles techniques du TP -->
+    <section class="rules" aria-labelledby="titre-regles">
+      <h2 id="titre-regles" class="rules__title">Règles respectées</h2>
+      <ul class="rules__list">
+        <li>Zéro framework, zéro bibliothèque : HTML5 / CSS3 / JS ES6+ uniquement</li>
+        <li>Séparation stricte des préoccupations (aucun style ni script en ligne)</li>
+        <li>HTML sémantique, accessibilité et validation W3C</li>
+        <li>Design responsive mobile-first (Flexbox, CSS Grid, media queries)</li>
+        <li>Chemins relatifs : prêt pour GitHub Pages</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ==================== PIED DE PAGE ==================== -->
+  <footer class="footer">
+    <p>
+      © 2026 <strong>Rayen Fatfouta</strong> — Game &amp; Frontend Developer,
+      ESEN La Manouba.
+    </p>
+    <p class="footer__note">Projet TP · HTML5 · CSS3 · JavaScript pur</p>
+  </footer>
+
+</body>
+</html>

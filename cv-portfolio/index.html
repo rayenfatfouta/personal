@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CV et portfolio de Rayen Fatfouta, Game &amp; Frontend Developer étudiant à l'ESEN La Manouba.">
+  <title>CV &amp; Portfolio — Rayen Fatfouta</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="top">
+
+  <!-- ==================== NAVIGATION COLLANTE ==================== -->
+  <nav class="navbar" aria-label="Navigation principale du portfolio">
+    <a class="navbar__brand" href="#top">RF<span class="navbar__brand-dot">.</span></a>
+
+    <button class="navbar__toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-menu">
+      <span class="navbar__toggle-icon" aria-hidden="true">
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+      </span>
+      <span class="navbar__toggle-label">Menu</span>
+    </button>
+
+    <div class="navbar__menu" id="nav-menu">
+      <ul class="navbar__list">
+        <li><a class="navbar__link" href="#formation">Formation</a></li>
+        <li><a class="navbar__link" href="#experiences">Expériences</a></li>
+        <li><a class="navbar__link" href="#competences">Compétences</a></li>
+        <li><a class="navbar__link" href="#projets">Projets</a></li>
+        <li><a class="navbar__link" href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" id="theme-toggle" type="button"
+              aria-pressed="false" aria-label="Activer le mode sombre">
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24"
+             width="20" height="20" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24"
+             width="20" height="20" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 16v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M2 12h3m16 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="theme-toggle__text" id="theme-toggle-text">Mode sombre</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ==================== EN-TÊTE / PRÉSENTATION ==================== -->
+    <header class="hero" id="accueil">
+      <img class="hero__avatar" src="./images/avatar.png"
+           alt="Photo de Rayen Fatfouta" width="200" height="200">
+
+      <div class="hero__content">
+        <p class="hero__greeting">Bonjour, moi c'est</p>
+        <h1 class="hero__name">Rayen Fatfouta</h1>
+        <p class="hero__role">Game &amp; Frontend Developer</p>
+        <p class="hero__pitch">
+          Étudiant en <strong>Business Information Systems</strong> à l'ESEN La Manouba,
+          je conçois des interfaces web rapides, accessibles et esthétiques,
+          et je transforme des idées en jeux jouables. J'écris du code propre
+          en HTML5, CSS3 et JavaScript pur — sans framework, pour maîtriser
+          chaque ligne.
+        </p>
+
+        <ul class="hero__highlights">
+          <li class="hero__highlight">
+            <span class="hero__highlight-value">5</span>
+            <span class="hero__highlight-label">projets web</span>
+          </li>
+          <li class="hero__highlight">
+            <span class="hero__highlight-value">100%</span>
+            <span class="hero__highlight-label">vanilla JS</span>
+          </li>
+          <li class="hero__highlight">
+            <span class="hero__highlight-value">ESEN</span>
+            <span class="hero__highlight-label">La Manouba</span>
+          </li>
+        </ul>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">Me contacter</a>
+          <a class="btn btn--ghost" href="#projets">Voir mes projets</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== FORMATION ==================== -->
+    <section class="section" id="formation" aria-labelledby="titre-formation">
+      <h2 class="section__title" id="titre-formation">Formation</h2>
+
+      <ol class="timeline">
+        <li class="timeline__item">
+          <p class="timeline__period">2024 — 2027</p>
+          <article class="timeline__body">
+            <h3 class="timeline__title">Licence en Systèmes d'Information d'Entreprise</h3>
+            <p class="timeline__place">ESEN — École Supérieure d'Électronique et de Numérique, La Manouba</p>
+            <p class="timeline__description">
+              Spécialité <em>Business Information Systems</em> : programmation web,
+              bases de données, méthodes agiles, gestion de projet et
+              développement d'applications d'entreprise.
+            </p>
+          </article>
+        </li>
+
+        <li class="timeline__item">
+          <p class="timeline__period">2023 — 2024</p>
+          <article class="timeline__body">
+            <h3 class="timeline__title">Baccalauréat en Sciences Informatique</h3>
+            <p class="timeline__place">Lycée Pilote, Tunis</p>
+            <p class="timeline__description">
+              Spécialité informatique : algorithmique, langage C, arithmétique
+              et initiation au développement logiciel. Mention bien.
+            </p>
+          </article>
+        </li>
+
+        <li class="timeline__item">
+          <p class="timeline__period">En continu</p>
+          <article class="timeline__body">
+            <h3 class="timeline__title">Autodidacte en Game Development</h3>
+            <p class="timeline__place">Personnel — Unity, Godot &amp; JavaScript</p>
+            <p class="timeline__description">
+              Création de prototypes 2D, game jams et petites expériences
+              jouables pour apprendre la logique de jeu, le rendu et
+              l'optimisation temps réel.
+            </p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ==================== EXPÉRIENCES ==================== -->
+    <section class="section section--alt" id="experiences" aria-labelledby="titre-experiences">
+      <h2 class="section__title" id="titre-experiences">Expériences &amp; Stages</h2>
+
+      <div class="experience-list">
+        <article class="experience">
+          <p class="experience__period">Été 2025 — 2 mois</p>
+          <div class="experience__body">
+            <h3 class="experience__title">Stagiaire Frontend Developer</h3>
+            <p class="experience__company">Nexa Digital — Tunis</p>
+            <ul class="experience__tasks">
+              <li>Développement de 3 pages vitrines responsives en HTML/CSS/JS pur.</li>
+              <li>Refonte du design system interne : variables CSS et composants réutilisables.</li>
+              <li>Amélioration du score d'accessibilité (contraste, labels, navigation clavier).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience">
+          <p class="experience__period">2025 — Freelance</p>
+          <div class="experience__body">
+            <h3 class="experience__title">Développeur Web Indépendant</h3>
+            <p class="experience__company">Missions locales — Tunis</p>
+            <ul class="experience__tasks">
+              <li>Création de sites vitrines pour deux commerces de quartier.</li>
+              <li>Intégration de formulaires de réservation avec validation côté client.</li>
+              <li>Mise en ligne sur GitHub Pages et suivi des corrections.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience">
+          <p class="experience__period">2024 — Projet universitaire</p>
+          <div class="experience__body">
+            <h3 class="experience__title">Développeur d'applications d'entreprise</h3>
+            <p class="experience__company">ESEN La Manouba</p>
+            <ul class="experience__tasks">
+              <li>Réalisation d'une application de gestion de stock en équipe de 4.</li>
+              <li>Conception UML, modélisation de la base de données et interface web.</li>
+              <li>Utilisation de Git avec branches et revues de code entre étudiants.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== COMPÉTENCES ==================== -->
+    <section class="section" id="competences" aria-labelledby="titre-competences">
+      <h2 class="section__title" id="titre-competences">Compétences</h2>
+
+      <div class="skills">
+        <!-- Frontend -->
+        <article class="skills__group">
+          <h3 class="skills__subtitle">Frontend</h3>
+
+          <div class="skill">
+            <p class="skill__label">
+              <span>HTML5 sémantique</span>
+              <span class="skill__value">95 %</span>
+            </p>
+            <div class="skill__track">
+              <!-- La largeur réelle est appliquée en JS au scroll (IntersectionObserver) -->
+              <span class="skill__fill" data-level="95"></span>
+            </div>
+          </div>
+
+          <div class="skill">
+            <p class="skill__label">
+              <span>CSS3 — Flexbox &amp; Grid</span>
+              <span class="skill__value">90 %</span>
+            </p>
+            <div class="skill__track">
+              <span class="skill__fill" data-level="90"></span>
+            </div>
+          </div>
+
+          <div class="skill">
+            <p class="skill__label">
+              <span>JavaScript ES6+ &amp; DOM</span>
+              <span class="skill__value">85 %</span>
+            </p>
+            <div class="skill__track">
+              <span class="skill__fill" data-level="85"></span>
+            </div>
+          </div>
+
+          <div class="skill">
+            <p class="skill__label">
+              <span>Accessibilité &amp; Responsive</span>
+              <span class="skill__value">80 %</span>
+            </p>
+            <div class="skill__track">
+              <span class="skill__fill" data-level="80"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Game Dev -->
+        <article class="skills__group">
+          <h3 class="skills__subtitle">Game Development</h3>
+
+          <div class="skill">
+            <p class="skill__label">
+              <span>Unity &amp; C#</span>
+              <span class="skill__value">75 %</span>
+            </p>
+            <div class="skill__track">
+              <span class="skill__fill" data-level="75"></span>
+            </div>
+          </div>
+
+          <div class="skill">
+            <p class="skill__label">
+              <span>Godot / GDScript</span>
+              <span class="skill__value">70 %</span>
+            </p>
+            <div class="skill__track">
+              <span class="skill__fill" data-level="70"></span>
+            </div>
+          </div>
+
+          <div class="skill">
+            <p class="skill__label">
+              <span>Game Design &amp; Pixel Art</span>
+              <span class="skill__value">65 %</span>
+            </p>
+            <div class="skill__track">
+              <span class="skill__fill" data-level="65"></span>
+            </div>
+          </div>
+
+          <div class="skill">
+            <p class="skill__label">
+              <span>JavaScript / HTML5 Canvas</span>
+              <span class="skill__value">80 %</span>
+            </p>
+            <div class="skill__track">
+              <span class="skill__fill" data-level="80"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Outils complémentaires -->
+      <ul class="tags" aria-label="Outils et technologies">
+        <li class="tag">Git</li>
+        <li class="tag">GitHub Pages</li>
+        <li class="tag">Figma</li>
+        <li class="tag">VS Code</li>
+        <li class="tag">LocalStorage</li>
+        <li class="tag">Méthodes Agiles</li>
+        <li class="tag">SQL</li>
+        <li class="tag">Aseprite</li>
+      </ul>
+    </section>
+
+    <!-- ==================== PROJETS ==================== -->
+    <section class="section section--alt" id="projets" aria-labelledby="titre-projets">
+      <h2 class="section__title" id="titre-projets">Projets</h2>
+
+      <div class="projects">
+        <article class="project">
+          <p class="project__icon" aria-hidden="true">🧑‍💻</p>
+          <h3 class="project__title">CV / Portfolio</h3>
+          <p class="project__text">
+            Portfolio responsive avec mode sombre persistant, barres de
+            compétences animées au scroll et formulaire validé.
+          </p>
+          <p class="project__stack">HTML · CSS Grid · JS (IntersectionObserver)</p>
+        </article>
+
+        <article class="project">
+          <p class="project__icon" aria-hidden="true">🍽️</p>
+          <h3 class="project__title">Le Jasmin Numérique</h3>
+          <p class="project__text">
+            Vitrine de restaurant fusion tunisien : menu hamburger mobile,
+            carte en grille et réservation validée côté client.
+          </p>
+          <p class="project__stack">HTML · CSS · JS (validation de formulaire)</p>
+        </article>
+
+        <article class="project">
+          <p class="project__icon" aria-hidden="true">✅</p>
+          <h3 class="project__title">To-Do List</h3>
+          <p class="project__text">
+            Application de tâches complète : filtres, édition en ligne,
+            compteur dynamique et persistance via <code>localStorage</code>.
+          </p>
+          <p class="project__stack">HTML · CSS · JS (stockage local)</p>
+        </article>
+
+        <article class="project">
+          <p class="project__icon" aria-hidden="true">🔁</p>
+          <h3 class="project__title">Convertisseur 4-en-1</h3>
+          <p class="project__text">
+            Devises, longueur, masse et température avec onglets,
+            bouton d'inversion et résultat calculé en temps réel.
+          </p>
+          <p class="project__stack">HTML · CSS · JS (objets de taux)</p>
+        </article>
+
+        <article class="project">
+          <p class="project__icon" aria-hidden="true">✊</p>
+          <h3 class="project__title">Pierre · Feuille · Ciseaux</h3>
+          <p class="project__text">
+            Duel contre la machine : score en direct, historique des manches,
+            animations CSS et victoire au premier à 5 points.
+          </p>
+          <p class="project__stack">HTML · CSS keyframes · JS (Math.random)</p>
+        </article>
+
+        <article class="project">
+          <p class="project__icon" aria-hidden="true">🎮</p>
+          <h3 class="project__title">Prototypes de jeux 2D</h3>
+          <p class="project__text">
+            Mini-jeux réalisés en game jam : plateforme 2D, système de
+            collision et gestion des états de jeu.
+          </p>
+          <p class="project__stack">Unity · Godot · Canvas JS</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section" id="contact" aria-labelledby="titre-contact">
+      <h2 class="section__title" id="titre-contact">Contact</h2>
+
+      <div class="contact">
+        <!-- Informations de contact -->
+        <aside class="contact__info">
+          <h3 class="contact__subtitle">Restons en contact</h3>
+          <p class="contact__text">
+            Une idée de projet, un stage ou une collaboration ?
+            Écrivez-moi, je réponds généralement sous 48 heures.
+          </p>
+
+          <ul class="contact__list">
+            <li class="contact__item">
+              <span class="contact__key">E-mail</span>
+              <a href="mailto:rayen.fatfouta@example.com">rayen.fatfouta@example.com</a>
+            </li>
+            <li class="contact__item">
+              <span class="contact__key">Localisation</span>
+              <span>La Manouba, Tunisie</span>
+            </li>
+            <li class="contact__item">
+              <span class="contact__key">GitHub</span>
+              <a href="https://github.com/" rel="noopener noreferrer">github.com/rayenfatfouta</a>
+            </li>
+            <li class="contact__item">
+              <span class="contact__key">École</span>
+              <span>ESEN La Manouba</span>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Formulaire de contact validé en JavaScript -->
+        <form class="form" id="contact-form" novalidate>
+          <p class="form__message" id="form-message" role="status" aria-live="polite"></p>
+
+          <div class="form__field">
+            <label class="form__label" for="contact-name">Nom complet *</label>
+            <input class="form__input" type="text" id="contact-name" name="name"
+                   autocomplete="name" aria-describedby="error-name" required>
+            <p class="form__error" id="error-name"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="contact-email">Adresse e-mail *</label>
+            <input class="form__input" type="email" id="contact-email" name="email"
+                   autocomplete="email" aria-describedby="error-email" required>
+            <p class="form__error" id="error-email"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="contact-subject">Sujet</label>
+            <input class="form__input" type="text" id="contact-subject" name="subject"
+                   autocomplete="off">
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="contact-message">Message * (10 caractères minimum)</label>
+            <textarea class="form__input form__input--textarea" id="contact-message"
+                      name="message" rows="5" aria-describedby="error-message" required></textarea>
+            <p class="form__error" id="error-message"></p>
+          </div>
+
+          <button class="btn btn--primary form__submit" type="submit">Envoyer le message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PIED DE PAGE ==================== -->
+  <footer class="footer">
+    <p>© 2026 <strong>Rayen Fatfouta</strong> — Game &amp; Frontend Developer</p>
+    <p class="footer__note">ESEN La Manouba · Projet TP HTML5 / CSS3 / JavaScript pur</p>
+    <a class="footer__top" href="#top">Retour en haut de page</a>
+  </footer>
+
+  <!-- ==================== BOUTON « RETOUR EN HAUT » ==================== -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Revenir en haut de la page">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <path fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>

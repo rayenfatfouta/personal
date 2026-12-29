@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pierre - Feuille - Ciseaux de Rayen Fatfouta : duel joueur contre l'ordinateur en JavaScript pur, premier à 5 points.">
+  <title>Pierre · Feuille · Ciseaux — Rayen Fatfouta</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <main class="game">
+
+    <!-- ==================== EN-TÊTE ==================== -->
+    <header class="game__header">
+      <p class="game__badge" aria-hidden="true">✊</p>
+      <h1 class="game__title">Pierre · Feuille · Ciseaux</h1>
+      <p class="game__subtitle">
+        Affrontez l'ordinateur. La partie est gagnée par le premier
+        joueur à atteindre <strong>5 points</strong>.
+      </p>
+    </header>
+
+    <!-- ==================== TABLEAU DE SCORE ==================== -->
+    <section class="scoreboard" aria-labelledby="titre-score">
+      <h2 class="visually-hidden" id="titre-score">Tableau de score</h2>
+
+      <div class="score score--player">
+        <p class="score__label">Vous</p>
+        <p class="score__value" id="player-score">0</p>
+      </div>
+
+      <div class="score score--draws">
+        <p class="score__label">Égalités</p>
+        <p class="score__value" id="draw-score">0</p>
+      </div>
+
+      <div class="score score--computer">
+        <p class="score__label">Ordinateur</p>
+        <p class="score__value" id="computer-score">0</p>
+      </div>
+    </section>
+
+    <!-- ==================== ARÈNE ==================== -->
+    <section class="arena" aria-label="Manche en cours">
+      <div class="arena__side">
+        <p class="arena__who">Votre coup</p>
+        <p class="arena__icon" id="player-choice" aria-live="polite">❔</p>
+      </div>
+
+      <p class="arena__versus" aria-hidden="true">VS</p>
+
+      <div class="arena__side">
+        <p class="arena__who">Coup de l'ordinateur</p>
+        <p class="arena__icon" id="computer-choice" aria-live="polite">❔</p>
+      </div>
+    </section>
+
+    <!-- Résultat de la manche : mis à jour en JavaScript -->
+    <p class="round-result" id="round-result" role="status" aria-live="polite">
+      Choisissez votre coup pour commencer.
+    </p>
+
+    <!-- ==================== CHOIX DU JOUEUR ==================== -->
+    <section class="choices" aria-labelledby="titre-choix">
+      <h2 class="choices__title" id="titre-choix">Votre coup</h2>
+
+      <div class="choices__buttons">
+        <button class="choice" type="button" data-choice="pierre"
+                aria-label="Choisir Pierre">
+          <span class="choice__icon" aria-hidden="true">🪨</span>
+          <span class="choice__name">Pierre</span>
+          <span class="choice__hint">Bat les ciseaux</span>
+        </button>
+
+        <button class="choice" type="button" data-choice="feuille"
+                aria-label="Choisir Feuille">
+          <span class="choice__icon" aria-hidden="true">🍃</span>
+          <span class="choice__name">Feuille</span>
+          <span class="choice__hint">Bat la pierre</span>
+        </button>
+
+        <button class="choice" type="button" data-choice="ciseaux"
+                aria-label="Choisir Ciseaux">
+          <span class="choice__icon" aria-hidden="true">✂️</span>
+          <span class="choice__name">Ciseaux</span>
+          <span class="choice__hint">Bat la feuille</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== BANNIÈRE DE FIN DE PARTIE ==================== -->
+    <section class="banner" id="match-banner" hidden aria-live="assertive">
+      <p class="banner__icon" aria-hidden="true">🏆</p>
+      <h2 class="banner__title" id="banner-title">Fin de la partie</h2>
+      <p class="banner__text" id="banner-text"></p>
+      <button class="btn btn--primary" id="replay-button" type="button">
+        Rejouer
+      </button>
+    </section>
+
+    <!-- ==================== HISTORIQUE ==================== -->
+    <section class="history" aria-labelledby="titre-historique">
+      <div class="history__header">
+        <h2 class="history__title" id="titre-historique">Historique des manches</h2>
+        <p class="history__count" id="history-count" role="status" aria-live="polite">
+          0 manche
+        </p>
+      </div>
+
+      <ol class="history__list" id="history-log"></ol>
+
+      <p class="history__empty" id="history-empty">
+        Aucune manche jouée pour l'instant.
+      </p>
+    </section>
+
+    <!-- ==================== ACTIONS ==================== -->
+    <footer class="game__footer">
+      <button class="btn btn--ghost" id="reset-button" type="button">
+        Réinitialiser la partie
+      </button>
+    </footer>
+
+  </main>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>

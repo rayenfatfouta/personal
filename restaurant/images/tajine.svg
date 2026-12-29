@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="title">
+  <title id="title">Tajine tunisien aux œufs</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1e8"/>
+      <stop offset="100%" stop-color="#f7ded0"/>
+    </linearGradient>
+    <radialGradient id="fill" cx="0.45" cy="0.4" r="0.7">
+      <stop offset="0%" stop-color="#f7d79a"/>
+      <stop offset="100%" stop-color="#e5b45e"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="340" cy="66" r="50" fill="#f0c9b4" opacity="0.7"/>
+
+  <!-- Plat de terre -->
+  <ellipse cx="200" cy="196" rx="150" ry="82" fill="#b8603f"/>
+  <ellipse cx="200" cy="196" rx="150" ry="82" fill="none" stroke="#96482c" stroke-width="5"/>
+  <ellipse cx="200" cy="186" rx="126" ry="66" fill="#d8814f"/>
+
+  <!-- Tarte -->
+  <ellipse cx="200" cy="184" rx="118" ry="60" fill="url(#fill)"/>
+  <ellipse cx="200" cy="184" rx="118" ry="60" fill="none" stroke="#c98f3f" stroke-width="4"/>
+
+  <!-- Quartier découpé -->
+  <path d="M200 184 L296 160 A118 60 0 0 0 236 128 Z" fill="#f9e6bd"/>
+  <path d="M200 184 L296 160" fill="none" stroke="#c98f3f" stroke-width="4"/>
+  <path d="M200 184 L236 128" fill="none" stroke="#c98f3f" stroke-width="4"/>
+
+  <!-- Œuf -->
+  <ellipse cx="176" cy="176" rx="24" ry="18" fill="#fffaf0"/>
+  <circle cx="176" cy="176" r="9" fill="#e9a13b"/>
+
+  <!-- Fromage et herbes -->
+  <g fill="#fff6e2">
+    <rect x="120" y="196" width="22" height="12" rx="4"/>
+    <rect x="150" y="210" width="22" height="12" rx="4"/>
+    <rect x="216" y="204" width="22" height="12" rx="4"/>
+  </g>
+  <g fill="#4f6b3f">
+    <path d="M132 176 q10 -12 20 -4 q-10 12 -20 4z"/>
+    <path d="M214 156 q10 -12 20 -4 q-10 12 -20 4z"/>
+    <path d="M176 216 q10 -12 20 -4 q-10 12 -20 4z"/>
+  </g>
+
+  <!-- Poignées du plat -->
+  <path d="M52 190 q-24 6 -22 26 q18 6 30 -8z" fill="#96482c"/>
+  <path d="M348 190 q24 6 22 26 q-18 6 -30 -8z" fill="#96482c"/>
+</svg>

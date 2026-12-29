@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="To-Do List de Rayen Fatfouta — gestionnaire de tâches en JavaScript pur avec filtres, édition en ligne et sauvegarde locale.">
+  <title>To-Do List — Rayen Fatfouta</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <!-- ==================== EN-TÊTE ==================== -->
+    <header class="app__header">
+      <p class="app__badge" aria-hidden="true">✓</p>
+      <h1 class="app__title">Ma To-Do List</h1>
+      <p class="app__subtitle">
+        Ajoutez, modifiez et cochez vos tâches. Tout est automatiquement
+        enregistré dans votre navigateur (<code>localStorage</code>).
+      </p>
+    </header>
+
+    <!-- ==================== SAISIE D'UNE TÂCHE ==================== -->
+    <section class="composer" aria-labelledby="titre-composer">
+      <h2 class="composer__title" id="titre-composer">Nouvelle tâche</h2>
+
+      <form class="composer__form" id="task-form" novalidate>
+        <label class="composer__label" for="task-input">Décrivez votre tâche</label>
+        <div class="composer__row">
+          <input class="composer__input" type="text" id="task-input" name="task"
+                 placeholder="Ex. Réviser le cours de JavaScript"
+                 autocomplete="off" aria-describedby="composer-hint composer-error">
+          <button class="btn btn--primary composer__submit" type="submit">Ajouter</button>
+        </div>
+        <p class="composer__hint" id="composer-hint">
+          Appuyez sur <kbd>Entrée</kbd> pour ajouter rapidement.
+        </p>
+        <p class="composer__error" id="composer-error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- ==================== FILTRES ET COMPTEUR ==================== -->
+    <section class="toolbar" aria-labelledby="titre-filtres">
+      <h2 class="toolbar__title" id="titre-filtres">Filtres</h2>
+
+      <div class="toolbar__filters" id="filter-group" role="group" aria-label="Filtrer les tâches">
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Toutes</button>
+        <button class="filter" type="button" data-filter="active" aria-pressed="false">Actives</button>
+        <button class="filter" type="button" data-filter="done" aria-pressed="false">Terminées</button>
+      </div>
+
+      <p class="toolbar__counter" id="task-counter" role="status" aria-live="polite">
+        Aucune tâche pour l'instant.
+      </p>
+    </section>
+
+    <!-- ==================== LISTE DES TÂCHES ==================== -->
+    <section class="tasks" aria-labelledby="titre-taches">
+      <h2 class="visually-hidden" id="titre-taches">Liste des tâches</h2>
+
+      <!-- Remplie dynamiquement par js/script.js -->
+      <ul class="tasks__list" id="task-list"></ul>
+
+      <p class="tasks__empty" id="tasks-empty">
+        Rien à afficher ici. Ajoutez votre première tâche ci-dessus !
+      </p>
+    </section>
+
+    <!-- ==================== ACTIONS GROUPÉES ==================== -->
+    <footer class="app__footer">
+      <button class="btn btn--ghost" id="clear-completed" type="button">
+        Supprimer les tâches terminées
+      </button>
+      <button class="btn btn--danger" id="reset-all" type="button">
+        Tout réinitialiser
+      </button>
+    </footer>
+
+    <!-- Message global d'état -->
+    <p class="app__status" id="app-status" role="status" aria-live="polite"></p>
+
+  </main>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>

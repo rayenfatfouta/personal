@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="title">
+  <title id="title">Couscous aux sept légumes</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f7ec"/>
+      <stop offset="100%" stop-color="#e3ecd6"/>
+    </linearGradient>
+    <radialGradient id="grains" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0%" stop-color="#fdf3d5"/>
+      <stop offset="100%" stop-color="#eddba4"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="60" cy="60" r="44" fill="#d7e4c5" opacity="0.7"/>
+
+  <!-- Plat -->
+  <ellipse cx="200" cy="200" rx="158" ry="76" fill="#ffffff"/>
+  <ellipse cx="200" cy="200" rx="158" ry="76" fill="none" stroke="#d8d0bd" stroke-width="5"/>
+  <ellipse cx="200" cy="196" rx="132" ry="60" fill="#f7f3e8"/>
+
+  <!-- Monticule de semoule -->
+  <ellipse cx="200" cy="186" rx="112" ry="52" fill="url(#grains)"/>
+
+  <!-- Grains de semoule -->
+  <g fill="#dcc785">
+    <circle cx="150" cy="176" r="4"/>
+    <circle cx="178" cy="162" r="4"/>
+    <circle cx="212" cy="158" r="4"/>
+    <circle cx="244" cy="174" r="4"/>
+    <circle cx="196" cy="192" r="4"/>
+    <circle cx="232" cy="198" r="4"/>
+    <circle cx="160" cy="204" r="4"/>
+  </g>
+
+  <!-- Légumes -->
+  <circle cx="152" cy="152" r="16" fill="#e0663d"/>
+  <rect x="196" y="132" width="34" height="20" rx="8" fill="#4f6b3f"/>
+  <path d="M244 148 l22 12 l-22 12z" fill="#d99a2b"/>
+  <ellipse cx="126" cy="186" rx="16" ry="11" fill="#f0a83c"/>
+  <ellipse cx="266" cy="184" rx="15" ry="11" fill="#8fbf5a"/>
+  <circle cx="188" cy="146" r="11" fill="#c2452f"/>
+  <circle cx="222" cy="196" r="12" fill="#e8b84a"/>
+
+  <!-- Pois chiches -->
+  <g fill="#e9d9a8" stroke="#cdb877" stroke-width="2">
+    <circle cx="146" cy="212" r="7"/>
+    <circle cx="204" cy="216" r="7"/>
+    <circle cx="252" cy="208" r="7"/>
+  </g>
+
+  <!-- Semoule débordante -->
+  <path d="M78 214 q14 26 44 30" fill="none" stroke="#eddba4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M322 214 q-14 26 -44 30" fill="none" stroke="#eddba4" stroke-width="6" stroke-linecap="round"/>
+</svg>

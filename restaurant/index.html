@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Le Jasmin Numérique — restaurant fusion tunisien et méditerranéen à Tunis. Carte, à propos et réservation en ligne.">
+  <title>Le Jasmin Numérique — Restaurant fusion tunisien</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- ==================== EN-TÊTE ET NAVIGATION ==================== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Navigation principale du restaurant">
+      <a class="nav__brand" href="#accueil">
+        <span class="nav__brand-mark" aria-hidden="true">✿</span>
+        Le Jasmin Numérique
+      </a>
+
+      <button class="nav__toggle" id="nav-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-icon" aria-hidden="true">
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+        </span>
+        <span class="nav__toggle-text">Menu</span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#accueil">Accueil</a></li>
+        <li><a class="nav__link" href="#carte">Carte</a></li>
+        <li><a class="nav__link" href="#apropos">À propos</a></li>
+        <li><a class="nav__link" href="#reservation">Réservation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ==================== HERO / ACCUEIL ==================== -->
+    <section class="hero" id="accueil" aria-labelledby="titre-accueil">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">Cuisine fusion — Tunis · Méditerranée</p>
+        <h1 class="hero__title" id="titre-accueil">Le Jasmin Numérique</h1>
+        <p class="hero__subtitle">
+          Une table où les recettes de nos grands-mères rencontrent
+          le design contemporain : brik croustillante, couscous parfumé
+          et pâtisseries dorées, servis dans un écrin minimaliste.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#carte">Découvrir la carte</a>
+          <a class="btn btn--outline" href="#reservation">Réserver une table</a>
+        </div>
+
+        <ul class="hero__features">
+          <li class="hero__feature">
+            <span class="hero__feature-value">4.9/5</span>
+            <span class="hero__feature-label">Avis clients</span>
+          </li>
+          <li class="hero__feature">
+            <span class="hero__feature-value">100%</span>
+            <span class="hero__feature-label">Produits locaux</span>
+          </li>
+          <li class="hero__feature">
+            <span class="hero__feature-value">12h — 23h</span>
+            <span class="hero__feature-label">Tous les jours</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== CARTE DES PLATS ==================== -->
+    <section class="section" id="carte" aria-labelledby="titre-carte">
+      <p class="section__eyebrow">Notre carte</p>
+      <h2 class="section__title" id="titre-carte">Les plats du moment</h2>
+      <p class="section__intro">
+        Une sélection de recettes tunisiennes revisitées, préparées
+        chaque jour avec des produits de saison. Prix en dinars (TND).
+      </p>
+
+      <ul class="dishes">
+
+        <li class="dishes__item">
+          <article class="dish">
+            <img class="dish__image" src="./images/brik.svg"
+                 alt="Illustration d'une brik à l'œuf dorée et croustillante"
+                 width="400" height="300" loading="lazy">
+            <div class="dish__body">
+              <div class="dish__heading">
+                <h3 class="dish__title">Brik à l'œuf du Chef</h3>
+                <p class="dish__price">8 TND</p>
+              </div>
+              <p class="dish__description">
+                Feuille de brick croustillante, œuf coulant, thon,
+                câpres et persil frais. La star de notre entrée.
+              </p>
+              <p class="dish__tag">Entrée · Végétarien possible</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="dishes__item">
+          <article class="dish">
+            <img class="dish__image" src="./images/couscous.svg"
+                 alt="Illustration d'un couscous aux sept légumes servi dans un plat"
+                 width="400" height="300" loading="lazy">
+            <div class="dish__body">
+              <div class="dish__heading">
+                <h3 class="dish__title">Couscous aux 7 légumes</h3>
+                <p class="dish__price">24 TND</p>
+              </div>
+              <p class="dish__description">
+                Semoule roulée à la main, bouillon parfumé, légumes
+                de saison et pois chiches. Servi avec sa harissa maison.
+              </p>
+              <p class="dish__tag">Plat · Signature</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="dishes__item">
+          <article class="dish">
+            <img class="dish__image" src="./images/tajine.svg"
+                 alt="Illustration d'un tajine tunisien aux œufs et fromage"
+                 width="400" height="300" loading="lazy">
+            <div class="dish__body">
+              <div class="dish__heading">
+                <h3 class="dish__title">Tajine Tunisien</h3>
+                <p class="dish__price">22 TND</p>
+              </div>
+              <p class="dish__description">
+                Tarte salée aux œufs, viande hachée, fromage frais
+                et fines herbes, cuite au four en terre cuite.
+              </p>
+              <p class="dish__tag">Plat · À partager</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="dishes__item">
+          <article class="dish">
+            <img class="dish__image" src="./images/lablabi.svg"
+                 alt="Illustration d'un bol de lablabi, soupe de pois chiches"
+                 width="400" height="300" loading="lazy">
+            <div class="dish__body">
+              <div class="dish__heading">
+                <h3 class="dish__title">Lablabi Doux</h3>
+                <p class="dish__price">12 TND</p>
+              </div>
+              <p class="dish__description">
+                Soupe de pois chiches crémeuse, cumin, citron confit
+                et croûtons dorés. Un classique réconfortant.
+              </p>
+              <p class="dish__tag">Entrée · Végétarien</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="dishes__item">
+          <article class="dish">
+            <img class="dish__image" src="./images/mechouia.svg"
+                 alt="Illustration d'une salade méchouia de légumes grillés"
+                 width="400" height="300" loading="lazy">
+            <div class="dish__body">
+              <div class="dish__heading">
+                <h3 class="dish__title">Salade Méchouia</h3>
+                <p class="dish__price">14 TND</p>
+              </div>
+              <p class="dish__description">
+                Poivrons et tomates grillés au charbon, ail, thon,
+                olives et filet d'huile d'olive de Sfax.
+              </p>
+              <p class="dish__tag">Entrée · Sans gluten</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="dishes__item">
+          <article class="dish">
+            <img class="dish__image" src="./images/makroudh.svg"
+                 alt="Illustration de makroudh, pâtisserie aux dattes saupoudrée de miel"
+                 width="400" height="300" loading="lazy">
+            <div class="dish__body">
+              <div class="dish__heading">
+                <h3 class="dish__title">Makroudh au miel</h3>
+                <p class="dish__price">9 TND</p>
+              </div>
+              <p class="dish__description">
+                Pâtisserie semoule et dattes, imbibée de miel chaud
+                et parsemée d'amandes grillées. Servie tiède.
+              </p>
+              <p class="dish__tag">Dessert · La maison</p>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- ==================== À PROPOS ==================== -->
+    <section class="section section--alt" id="apropos" aria-labelledby="titre-apropos">
+      <div class="about">
+        <img class="about__image" src="./images/salle.svg"
+             alt="Illustration de la salle du restaurant Le Jasmin Numérique avec tables et plantes"
+             width="640" height="480" loading="lazy">
+
+        <div class="about__content">
+          <p class="section__eyebrow">Notre histoire</p>
+          <h2 class="section__title" id="titre-apropos">À propos</h2>
+          <p class="about__text">
+            Ouvert en 2019 dans le cœur de La Marsa, <strong>Le Jasmin
+            Numérique</strong> est né d'une envie simple : raconter la
+            cuisine tunisienne avec les outils d'aujourd'hui. Nos recettes
+            viennent des familles de nos cuisiniers, nos ingrédients des
+            marchés du jour, et notre identité visuelle des ateliers
+            de design de La Manouba.
+          </p>
+          <ul class="about__values">
+            <li class="about__value">
+              <span class="about__value-icon" aria-hidden="true">🌱</span>
+              <span>Produits achetés chaque matin sur les marchés locaux</span>
+            </li>
+            <li class="about__value">
+              <span class="about__value-icon" aria-hidden="true">👨‍🍳</span>
+              <span>Une équipe de 8 personnes, dont 4 cuisinières</span>
+            </li>
+            <li class="about__value">
+              <span class="about__value-icon" aria-hidden="true">♻️</span>
+              <span>Zéro plastique à emporter depuis 2023</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RÉSERVATION ==================== -->
+    <section class="section" id="reservation" aria-labelledby="titre-reservation">
+      <p class="section__eyebrow">Votre table vous attend</p>
+      <h2 class="section__title" id="titre-reservation">Réserver une table</h2>
+      <p class="section__intro">
+        Remplissez le formulaire : la confirmation s'affiche instantanément
+        ci-dessous. Aucune donnée n'est envoyée, tout reste dans votre navigateur.
+      </p>
+
+      <div class="reservation">
+        <form class="form" id="reservation-form" novalidate>
+          <!-- Message global de confirmation / d'erreur -->
+          <p class="form__message" id="reservation-message" role="status" aria-live="polite"></p>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label class="form__label" for="guest-name">Nom complet *</label>
+              <input class="form__input" type="text" id="guest-name" name="guestName"
+                     autocomplete="name" aria-describedby="error-guest-name" required>
+              <p class="form__error" id="error-guest-name"></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="guest-phone">Téléphone</label>
+              <input class="form__input" type="tel" id="guest-phone" name="guestPhone"
+                     autocomplete="tel" placeholder="Ex. 20 123 456">
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label class="form__label" for="reservation-date">Date de réservation *</label>
+              <input class="form__input" type="date" id="reservation-date" name="reservationDate"
+                     aria-describedby="error-reservation-date" required>
+              <p class="form__error" id="error-reservation-date"></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="reservation-time">Heure</label>
+              <select class="form__input" id="reservation-time" name="reservationTime">
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="19:00" selected>19:00</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+                <option value="22:00">22:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label class="form__label" for="guest-count">Nombre de personnes * (1 à 20)</label>
+              <input class="form__input" type="number" id="guest-count" name="guestCount"
+                     min="1" max="20" step="1" value="2"
+                     aria-describedby="error-guest-count" required>
+              <p class="form__error" id="error-guest-count"></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="reservation-occasion">Occasion</label>
+              <select class="form__input" id="reservation-occasion" name="reservationOccasion">
+                <option value="Repas simple" selected>Repas simple</option>
+                <option value="Anniversaire">Anniversaire</option>
+                <option value="Repas d'affaires">Repas d'affaires</option>
+                <option value="Célébration">Célébration</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="reservation-note">Note pour l'équipe</label>
+            <textarea class="form__input form__input--textarea" id="reservation-note"
+                      name="reservationNote" rows="3"
+                      placeholder="Allergies, chaise enfant, terrasse…"></textarea>
+          </div>
+
+          <button class="btn btn--primary form__submit" type="submit">Confirmer la réservation</button>
+        </form>
+
+        <!-- Récapitulatif rempli dynamiquement en JavaScript -->
+        <aside class="summary" id="reservation-summary" aria-live="polite">
+          <h3 class="summary__title">Récapitulatif</h3>
+          <p class="summary__placeholder" id="summary-placeholder">
+            Votre récapitulatif apparaîtra ici après validation du formulaire.
+          </p>
+          <dl class="summary__list" id="summary-list" hidden>
+            <div class="summary__row">
+              <dt>Nom</dt>
+              <dd id="summary-name"></dd>
+            </div>
+            <div class="summary__row">
+              <dt>Date</dt>
+              <dd id="summary-date"></dd>
+            </div>
+            <div class="summary__row">
+              <dt>Heure</dt>
+              <dd id="summary-time"></dd>
+            </div>
+            <div class="summary__row">
+              <dt>Convives</dt>
+              <dd id="summary-guests"></dd>
+            </div>
+            <div class="summary__row">
+              <dt>Occasion</dt>
+              <dd id="summary-occasion"></dd>
+            </div>
+            <div class="summary__row">
+              <dt>Note</dt>
+              <dd id="summary-note"></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PIED DE PAGE ==================== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <section class="footer__block" aria-labelledby="footer-hours">
+        <h2 class="footer__title" id="footer-hours">Horaires d'ouverture</h2>
+        <ul class="footer__hours">
+          <li><span>Lundi — Jeudi</span><span>12h — 22h</span></li>
+          <li><span>Vendredi — Samedi</span><span>12h — 23h</span></li>
+          <li><span>Dimanche</span><span>12h — 16h</span></li>
+        </ul>
+      </section>
+
+      <section class="footer__block" aria-labelledby="footer-contact">
+        <h2 class="footer__title" id="footer-contact">Contact</h2>
+        <address class="footer__address">
+          14, avenue Habib Bourguiba<br>
+          La Marsa, 2070 Tunisie<br>
+          <a href="tel:+21671000000">+216 71 000 000</a><br>
+          <a href="mailto:contact@jasmin-numerique.tn">contact@jasmin-numerique.tn</a>
+        </address>
+      </section>
+
+      <section class="footer__block" aria-labelledby="footer-social">
+        <h2 class="footer__title" id="footer-social">Suivez-nous</h2>
+        <ul class="footer__social">
+          <li><a href="#accueil" aria-label="Instagram du restaurant">Instagram</a></li>
+          <li><a href="#accueil" aria-label="Facebook du restaurant">Facebook</a></li>
+          <li><a href="#accueil" aria-label="Page Tripadvisor du restaurant">Tripadvisor</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="footer__copyright">
+      © 2026 Le Jasmin Numérique — Projet TP de Rayen Fatfouta,
+      ESEN La Manouba.
+    </p>
+  </footer>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>

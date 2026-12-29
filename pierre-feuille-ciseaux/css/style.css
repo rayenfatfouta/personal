@@ -1,0 +1,581 @@
+/* =========================================================
+   Projet 5 — Pierre · Feuille · Ciseaux
+   CSS3 pur · mobile-first · animations keyframes
+   ========================================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --color-bg: #141033;
+  --color-surface: #1e1947;
+  --color-surface-2: #2a2459;
+  --color-text: #f4f2ff;
+  --color-text-muted: #b3adde;
+  --color-primary: #ffb347;
+  --color-primary-strong: #ff9227;
+  --color-win: #4ade80;
+  --color-lose: #f87171;
+  --color-draw: #38bdf8;
+  --color-border: #3b3470;
+  --color-focus: #fbbf24;
+
+  --radius: 1rem;
+  --radius-small: 0.7rem;
+  --max-width: 52rem;
+}
+
+/* ---------- 2. Réinitialisation ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(255, 179, 71, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.16), transparent 45%);
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Contenu réservé aux lecteurs d'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 3. Conteneur ---------- */
+.game {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.game__header {
+  text-align: center;
+  padding-bottom: 1.75rem;
+}
+
+.game__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  font-size: 2rem;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+.game__title {
+  font-size: clamp(1.6rem, 6vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.game__subtitle {
+  max-width: 34rem;
+  margin: 0.65rem auto 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- 4. Tableau de score ---------- */
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.score {
+  padding: 1rem 0.75rem;
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.score--player {
+  border-top: 4px solid var(--color-win);
+}
+
+.score--computer {
+  border-top: 4px solid var(--color-lose);
+}
+
+.score--draws {
+  border-top: 4px solid var(--color-draw);
+}
+
+.score__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.score__value {
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* ---------- 5. Arène (affichage des coups) ---------- */
+.arena {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 1.5rem 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.arena__side {
+  text-align: center;
+}
+
+.arena__who {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.arena__icon {
+  font-size: clamp(2.5rem, 12vw, 4.5rem);
+  line-height: 1.2;
+  margin-top: 0.35rem;
+  min-height: 1.2em;
+}
+
+.arena__versus {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  background-color: var(--color-surface-2);
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+}
+
+/* Animation déclenchée à chaque nouveau coup */
+.arena__icon.is-playing {
+  animation: pop-in 0.45s ease;
+}
+
+/* ---------- 6. Résultat de la manche ---------- */
+.round-result {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  text-align: center;
+  font-size: clamp(1.05rem, 4vw, 1.35rem);
+  font-weight: 800;
+  color: var(--color-text);
+  background-color: var(--color-surface-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Couleurs selon l'issue (classes posées en JS) */
+.round-result.is-win {
+  color: var(--color-win);
+  border-color: var(--color-win);
+}
+
+.round-result.is-lose {
+  color: var(--color-lose);
+  border-color: var(--color-lose);
+}
+
+.round-result.is-draw {
+  color: var(--color-draw);
+  border-color: var(--color-draw);
+}
+
+/* ---------- 7. Boutons de choix ---------- */
+.choices {
+  margin-top: 1.75rem;
+  text-align: center;
+}
+
+.choices__title {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.choices__buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.1rem 0.5rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.choice:hover:not(:disabled) {
+  transform: translateY(-6px);
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-2);
+}
+
+.choice:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.choice:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.choice__icon {
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1;
+}
+
+.choice__name {
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.choice__hint {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+/* Animation du coup sélectionné */
+.choice.is-selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-2);
+  animation: shake 0.4s ease;
+}
+
+/* ---------- 8. Bannière de fin de partie ---------- */
+.banner {
+  margin-top: 1.75rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(140deg, var(--color-surface-2), var(--color-surface));
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  animation: slide-down 0.5s ease;
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+.banner__icon {
+  font-size: 3rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+.banner__title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  color: var(--color-primary);
+}
+
+.banner__text {
+  margin-top: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 9. Historique ---------- */
+.history {
+  margin-top: 2rem;
+  padding: 1.35rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.history__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.history__title {
+  font-size: 1.05rem;
+}
+
+.history__count {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.history__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  max-height: 18rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.history__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.92rem;
+  background-color: var(--color-surface-2);
+  border-left: 4px solid var(--color-draw);
+  border-radius: var(--radius-small);
+}
+
+.history__item.is-win {
+  border-left-color: var(--color-win);
+}
+
+.history__item.is-lose {
+  border-left-color: var(--color-lose);
+}
+
+.history__round {
+  font-weight: 800;
+  color: var(--color-text-muted);
+  min-width: 3.5rem;
+}
+
+.history__duel {
+  flex-grow: 1;
+}
+
+.history__outcome {
+  font-weight: 800;
+}
+
+.history__item.is-win .history__outcome {
+  color: var(--color-win);
+}
+
+.history__item.is-lose .history__outcome {
+  color: var(--color-lose);
+}
+
+.history__item.is-draw .history__outcome {
+  color: var(--color-draw);
+}
+
+.history__empty {
+  margin-top: 1rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+.history__empty[hidden] {
+  display: none;
+}
+
+/* ---------- 10. Boutons d'action ---------- */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn--primary {
+  color: var(--color-bg);
+  background-color: var(--color-primary);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-strong);
+}
+
+.btn--ghost {
+  color: var(--color-text);
+  background-color: transparent;
+  border-color: var(--color-border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-lose);
+  color: var(--color-lose);
+}
+
+.game__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+/* =========================================================
+   11. ANIMATIONS (keyframes)
+   ========================================================= */
+
+/* Apparition en fondu + agrandissement */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-25deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Secousse du bouton sélectionné */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-7px);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+/* Flottement doux de la bannière / du badge */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Descente de la bannière de victoire */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Flash du tableau de score quand le point change */
+@keyframes score-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.28);
+    color: var(--color-primary);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.score__value.is-updated {
+  animation: score-pop 0.45s ease;
+}
+
+/* =========================================================
+   12. Media queries
+   ========================================================= */
+@media (min-width: 40rem) {
+  .choices__buttons {
+    gap: 1.25rem;
+  }
+
+  .choice {
+    padding: 1.5rem 1rem;
+  }
+
+  .arena {
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  body {
+    padding-top: 3rem;
+  }
+
+  .scoreboard {
+    gap: 1.25rem;
+  }
+}
+
+/* ---------- 13. Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

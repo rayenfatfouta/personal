@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convertisseur 4-en-1 de Rayen Fatfouta : devises, longueur, masse et température en JavaScript pur.">
+  <title>Convertisseur — Rayen Fatfouta</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <main class="converter">
+
+    <!-- ==================== EN-TÊTE ==================== -->
+    <header class="converter__header">
+      <p class="converter__badge" aria-hidden="true">⇄</p>
+      <h1 class="converter__title">Convertisseur 4-en-1</h1>
+      <p class="converter__subtitle">
+        Devises, longueur, masse et température : choisissez une catégorie,
+        saisissez une valeur, le résultat se met à jour en temps réel.
+      </p>
+    </header>
+
+    <!-- ==================== ONGLETS DE CATÉGORIE ==================== -->
+    <div class="tabs" role="tablist" aria-label="Catégories de conversion">
+      <button class="tab is-active" type="button" role="tab"
+              id="tab-devises" data-category="devises"
+              aria-selected="true" aria-controls="converter-panel">
+        💱 Devises
+      </button>
+      <button class="tab" type="button" role="tab"
+              id="tab-longueur" data-category="longueur"
+              aria-selected="false" aria-controls="converter-panel" tabindex="-1">
+        📏 Longueur
+      </button>
+      <button class="tab" type="button" role="tab"
+              id="tab-masse" data-category="masse"
+              aria-selected="false" aria-controls="converter-panel" tabindex="-1">
+        ⚖️ Masse
+      </button>
+      <button class="tab" type="button" role="tab"
+              id="tab-temperature" data-category="temperature"
+              aria-selected="false" aria-controls="converter-panel" tabindex="-1">
+        🌡️ Température
+      </button>
+    </div>
+
+    <!-- ==================== PANNEAU DE CONVERSION ==================== -->
+    <section class="panel" id="converter-panel" role="tabpanel"
+             aria-labelledby="tab-devises">
+
+      <!-- Formulaire de saisie -->
+      <form class="panel__form" id="converter-form" novalidate>
+        <div class="panel__field">
+          <label class="panel__label" for="converter-value">Valeur à convertir</label>
+          <input class="panel__input" type="text" id="converter-value" name="value"
+                 inputmode="decimal" autocomplete="off" placeholder="Ex. 100"
+                 aria-describedby="converter-error">
+        </div>
+
+        <div class="panel__field">
+          <label class="panel__label" for="unit-from">De</label>
+          <select class="panel__select" id="unit-from" name="unitFrom"></select>
+        </div>
+
+        <!-- Bouton d'inversion : échange les deux unités -->
+        <div class="panel__swap-zone">
+          <button class="panel__swap" id="swap-units" type="button"
+                  aria-label="Inverser les unités de départ et d'arrivée">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    d="M7 4L4 7l3 3M4 7h13M17 20l3-3-3-3M20 17H7"/>
+            </svg>
+            <span>Inverser</span>
+          </button>
+        </div>
+
+        <div class="panel__field">
+          <label class="panel__label" for="unit-to">Vers</label>
+          <select class="panel__select" id="unit-to" name="unitTo"></select>
+        </div>
+      </form>
+
+      <!-- Message d'erreur de saisie -->
+      <p class="panel__error" id="converter-error" role="alert"></p>
+
+      <!-- Résultat en temps réel -->
+      <output class="result" id="converter-result" for="converter-value unit-from unit-to">
+        <span class="result__label">Résultat</span>
+        <span class="result__value" id="result-value">—</span>
+        <span class="result__formula" id="result-formula">
+          Saisissez une valeur pour lancer la conversion.
+        </span>
+      </output>
+
+      <!-- Table de référence dynamique -->
+      <section class="reference" aria-labelledby="reference-title">
+        <h2 class="reference__title" id="reference-title">Références de la catégorie</h2>
+        <ul class="reference__list" id="reference-list"></ul>
+      </section>
+    </section>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <footer class="converter__footer">
+      <p>
+        Projet TP — <strong>Rayen Fatfouta</strong>, Game &amp; Frontend Developer,
+        ESEN La Manouba.
+      </p>
+      <p class="converter__note">
+        Les taux de change sont des valeurs indicatives codées en dur dans
+        <code>js/script.js</code>.
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
